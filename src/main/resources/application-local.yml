@@ -1,0 +1,15 @@
+ratelimiting:
+  "http-bin":
+    limit: 100
+  "mcbin-test":
+    limit: 200
+  "payment-service":
+    limit: 300
+
+spring:
+  cache:
+    type: caffeine
+    cache-names:
+      - ratelimiting
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=2m
