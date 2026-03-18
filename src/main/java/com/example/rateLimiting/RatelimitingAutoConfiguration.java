@@ -12,4 +12,19 @@ public class RatelimitingAutoConfiguration {
     public RatelimitingService ratelimitingService(RatelimitingProperties properties) {
         return new RatelimitingService(properties);
     }
+
+    @Bean
+    public OracleMemberShipProvider oracleMemberShipProvider() {
+        return new OracleMemberShipProvider();
+    }
+
+    @Bean
+    public FleetSizeProvider fleetSizeProvider(OracleMemberShipProvider provider) {
+        return new FleetSizeProviderImpl(provider);
+    }
+
+    @Bean
+    public PerCustomerRateLimiter perCustomerRateLimiter(FleetSizeProvider fleetSizeProvider, RatelimitingService ratelimitingService) {
+        return new PerCustomerRateLimiter(fleetSizeProvider, ratelimitingService);
+    }
 }
